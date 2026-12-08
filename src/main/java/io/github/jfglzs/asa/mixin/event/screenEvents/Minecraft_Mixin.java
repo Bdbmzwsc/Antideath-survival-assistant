@@ -15,7 +15,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class Minecraft_Mixin {
     @Inject(
             method = {"setScreen", "setScreenAndShow"},
-            at = @At("TAIL")
+            at = @At("TAIL"),
+            cancellable = true
     )
     private void setScreen(Screen screen, CallbackInfo ci) {
         if (screen instanceof ShulkerBoxScreen && (BoxRestockMannager.context != null || SilentItemHelper.isOpeningBox)) ci.cancel();
